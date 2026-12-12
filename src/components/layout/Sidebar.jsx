@@ -18,11 +18,11 @@ function Sidebar({ onOpenProcess }) {
       </div>
 
       <nav className="side-nav" aria-label="Navegación principal">
-        <p className="nav-label">MÓDULO</p>
+        <p className="nav-label">AUDITORÍA</p>
         <a className="nav-link active" href="#curriculums" aria-current="page">
-          <Icon name="users" size={19} />
-          <span>Currículums</span>
-          <span className="nav-count">3</span>
+          <Icon name="briefcase" size={19} />
+          <span>Procesos</span>
+          <span className="nav-count">2</span>
         </a>
         <button className="nav-link nav-button" type="button" onClick={onOpenProcess}>
           <Icon name="briefcase" size={19} />

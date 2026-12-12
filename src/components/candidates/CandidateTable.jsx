@@ -6,8 +6,8 @@ function CandidateTable({ candidates, onSelectCandidate }) {
     return (
       <div className="empty-state">
         <span className="empty-icon"><Icon name="search" size={23} /></span>
-        <strong>No encontramos candidatos</strong>
-        <p>Prueba con otro nombre, puesto o estado.</p>
+        <strong>No encontramos postulantes</strong>
+        <p>Prueba con otro nombre, ajuste o motivo de descarte.</p>
       </div>
     )
   }
@@ -17,12 +17,10 @@ function CandidateTable({ candidates, onSelectCandidate }) {
       <table className="candidate-table">
         <thead>
           <tr>
-            <th scope="col">CANDIDATO</th>
-            <th scope="col">PUESTO</th>
-            <th scope="col">EXPERIENCIA</th>
+            <th scope="col">POSTULANTE</th>
+            <th scope="col">SEÑAL PARA REVISAR</th>
             <th scope="col">ESTADO</th>
-            <th scope="col">FECHA</th>
-            <th scope="col"><span className="visually-hidden">Ver perfil</span></th>
+            <th scope="col"><span className="visually-hidden">Ver auditoría</span></th>
           </tr>
         </thead>
         <tbody>
@@ -38,21 +36,19 @@ function CandidateTable({ candidates, onSelectCandidate }) {
                 }
               }}
               tabIndex={0}
-              aria-label={`Ver perfil de ${candidate.name}`}
+              aria-label={`Auditar candidatura de ${candidate.name}`}
             >
               <td>
                 <div className="candidate-person">
                   <span className={`candidate-avatar ${candidate.avatarColor}`}>{candidate.initials}</span>
                   <span className="candidate-person-copy">
                     <strong>{candidate.name}</strong>
-                    <small>{candidate.email}</small>
+                    <small>{candidate.age} · {candidate.experience}</small>
                   </span>
                 </div>
               </td>
-              <td><span className="candidate-role">{candidate.role}</span></td>
-              <td><span className="experience-value">{candidate.experience}</span></td>
+              <td><span className="audit-signal">{candidate.auditLabel}</span></td>
               <td><StatusBadge status={candidate.status} /></td>
-              <td><span className="date-value">{candidate.date}</span></td>
               <td><Icon name="chevron" size={17} className="row-chevron" /></td>
             </tr>
           ))}

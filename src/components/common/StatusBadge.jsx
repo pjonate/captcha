@@ -1,7 +1,5 @@
 const statusClassNames = {
-  'Nuevo': 'status-new',
-  'En revisión': 'status-review',
-  'Entrevista realizada': 'status-complete',
+  'Descarte ATS a revisar': 'status-review',
 }
 
 function StatusBadge({ status }) {

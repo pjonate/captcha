@@ -10,9 +10,9 @@ function Topbar() {
   return (
     <header className="topbar">
       <div className="breadcrumbs">
-        <span>Personas</span>
+        <span>Escudo Laboral</span>
         <Icon name="chevron" size={15} />
-        <strong>Currículums</strong>
+        <strong>Auditoría preventiva</strong>
       </div>
       <div className="topbar-actions">
         <span className="today-label">{today.charAt(0).toLocaleUpperCase('es-AR') + today.slice(1)}</span>

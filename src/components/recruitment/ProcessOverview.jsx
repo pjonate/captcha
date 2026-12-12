@@ -1,57 +1,71 @@
 import Icon from '../common/Icon'
 
-const stages = [
-  { name: 'Postulación', count: '3 candidatos', className: 'stage-done' },
-  { name: 'Revisión de CV', count: '3 candidatos', className: 'stage-done' },
-  { name: 'Entrevista', count: '3 entrevistas realizadas', className: 'stage-done' },
-  { name: 'Decisión final', count: '3 decisiones pendientes', className: 'stage-current' },
-]
+function ProcessOverview({ process, onClose }) {
+  if (!process) return null
 
-function ProcessOverview({ onClose }) {
   return (
     <div className="overlay" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose()
     }}>
-      <section className="process-panel" role="dialog" aria-modal="true" aria-labelledby="process-title">
+      <section className="process-panel audit-process-panel" role="dialog" aria-modal="true" aria-labelledby="process-title">
         <div className="panel-topline">
-          <span className="panel-eyebrow"><Icon name="sparkle" size={16} /> SUPERVISIÓN</span>
+          <span className="panel-eyebrow"><Icon name="sparkle" size={16} /> SUPERVISIÓN PREVENTIVA</span>
           <button className="icon-button close-button" type="button" onClick={onClose} aria-label="Cerrar supervisión">
             <Icon name="close" size={19} />
           </button>
         </div>
+
         <div className="process-heading">
           <span className="process-heading-icon"><Icon name="chart" size={21} /></span>
           <div>
-            <h2 id="process-title">Proceso de selección</h2>
-            <p>Selección en curso · Actualizado hoy</p>
+            <span className="section-eyebrow">ESCENARIO {process.number}</span>
+            <h2 id="process-title">{process.title}</h2>
           </div>
         </div>
+
         <div className="process-summary">
-          <div><strong>3</strong><span>candidatos en proceso</span></div>
-          <div><strong>3 de 3</strong><span>entrevistas realizadas</span></div>
+          <div><strong>{process.applicantsCount}</strong><span>postulantes en el escenario</span></div>
+          <div><strong>{process.autoRejections}</strong><span>descartes automáticos a revisar</span></div>
         </div>
+
         <div className="process-section-heading">
-          <h3>Etapas del proceso</h3>
-          <span>4 etapas</span>
+          <h3>Criterios detectados</h3>
+          <span>{process.auditFindings.length} señales</span>
         </div>
-        <div className="process-stages">
-          {stages.map((stage, index) => (
-            <div className={`process-stage ${stage.className}`} key={stage.name}>
-              <span className="stage-marker">{stage.className === 'stage-done' ? <Icon name="check" size={13} /> : index + 1}</span>
-              <div className="stage-copy"><strong>{stage.name}</strong><span>{stage.count}</span></div>
-              {index < stages.length - 1 && <span className="stage-connector" />}
-            </div>
+        <div className="process-audit-list">
+          {process.auditFindings.map((finding) => (
+            <article className="process-audit-item" key={finding.title}>
+              <span className="finding-dot" />
+              <div>
+                <span className="finding-category">{finding.category}</span>
+                <strong>{finding.title}</strong>
+                <p>{finding.detail}</p>
+              </div>
+            </article>
           ))}
         </div>
-        <div className="supervision-note">
-          <span className="supervision-note-icon"><Icon name="check" size={17} /></span>
-          <div>
-            <strong>Entrevistas completadas</strong>
-            <p>Los 3 candidatos ya fueron entrevistados. Falta registrar la decisión final de cada candidatura.</p>
-          </div>
+
+        <div className="process-section-heading response-heading">
+          <h3>Respuestas de Escudo Laboral</h3>
+          <span>{process.candidates.length} postulantes</span>
         </div>
+        <div className="process-response-list">
+          {process.candidates.map((candidate) => (
+            <article className="process-response-item" key={candidate.id}>
+              <div className={`mini-avatar ${candidate.avatarColor}`}>{candidate.initials}</div>
+              <div>
+                <strong>{candidate.name}</strong>
+                <p>{candidate.shieldResponse}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="audit-disclaimer">
+          La auditoría identifica riesgos para revisión humana; no decide quién debe ser contratado.
+        </p>
         <button className="button button-primary process-done" type="button" onClick={onClose}>
-          Listo
+          Cerrar supervisión
           <Icon name="arrowRight" size={17} />
         </button>
       </section>
