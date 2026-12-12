@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import CandidateDetail from '../components/candidates/CandidateDetail'
+import CandidateResume from '../components/candidates/CandidateResume'
 import CandidateTable from '../components/candidates/CandidateTable'
 import Icon from '../components/common/Icon'
 import OfferAudit from '../components/recruitment/OfferAudit'
@@ -21,6 +22,7 @@ function RecruitmentPage() {
     selectProcess,
   } = useRecruitmentProcesses()
   const [selectedCandidate, setSelectedCandidate] = useState(null)
+  const [resumeCandidate, setResumeCandidate] = useState(null)
   const [isProcessOpen, setIsProcessOpen] = useState(false)
 
   function handleSelectProcess(processId) {
@@ -149,7 +151,13 @@ function RecruitmentPage() {
       <CandidateDetail
         candidate={selectedCandidate}
         processTitle={activeProcess?.title}
+        onOpenResume={setResumeCandidate}
         onClose={() => setSelectedCandidate(null)}
+      />
+      <CandidateResume
+        candidate={resumeCandidate}
+        processTitle={activeProcess?.title}
+        onClose={() => setResumeCandidate(null)}
       />
       {isProcessOpen && activeProcess && (
         <ProcessOverview process={activeProcess} onClose={() => setIsProcessOpen(false)} />

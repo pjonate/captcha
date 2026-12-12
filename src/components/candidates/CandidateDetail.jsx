@@ -1,7 +1,7 @@
 import Icon from '../common/Icon'
 import StatusBadge from '../common/StatusBadge'
 
-function CandidateDetail({ candidate, processTitle, onClose }) {
+function CandidateDetail({ candidate, processTitle, onOpenResume, onClose }) {
   if (!candidate) return null
 
   return (
@@ -32,6 +32,19 @@ function CandidateDetail({ candidate, processTitle, onClose }) {
           <h3>Resumen del perfil</h3>
           <p>{candidate.summary}</p>
         </div>
+
+        <a
+          className="resume-link"
+          href={`#curriculum-${candidate.id}`}
+          onClick={(event) => {
+            event.preventDefault()
+            onOpenResume(candidate)
+          }}
+        >
+          <Icon name="file" size={16} />
+          Abrir currículum completo
+          <Icon name="arrowRight" size={15} />
+        </a>
 
         <div className="detail-section adjustment-card">
           <span className="detail-card-eyebrow">AJUSTE DECLARADO · SIN ETIQUETAS</span>

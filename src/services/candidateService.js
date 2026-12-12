@@ -41,6 +41,35 @@ const processes = [
         status: 'Descarte ATS a revisar',
         location: 'Coronel, Biobío',
         summary: 'Se postuló desde un teléfono móvil y solicita un formulario liviano. Pide que la empresa provea el computador de trabajo si es seleccionado.',
+        cvSummary: 'Técnico de soporte TI con experiencia en atención de incidentes de hardware y software, soporte remoto y documentación de soluciones para usuarios.',
+        educationHistory: [
+          {
+            title: 'Técnico de Nivel Superior en Conectividad y Redes',
+            institution: 'CFT Lota Arauco',
+            period: '2015–2017',
+            detail: 'Formación en redes, sistemas operativos y soporte a usuarios.',
+          },
+        ],
+        professionalHistory: [
+          {
+            title: 'Técnico de Soporte TI',
+            company: 'Soporte Sur · Concepción',
+            period: '2022–2025',
+            details: [
+              'Atendió solicitudes de soporte de hardware y software, registrando cada caso hasta su resolución.',
+              'Asistió a usuarios de forma remota y documentó soluciones recurrentes.',
+            ],
+          },
+          {
+            title: 'Asistente de Mesa de Ayuda',
+            company: 'Servicios Biobío · Coronel',
+            period: '2019–2022',
+            details: [
+              'Realizó diagnóstico inicial de problemas de conectividad, cuentas y estaciones de trabajo.',
+            ],
+          },
+        ],
+        technicalSkills: ['Soporte remoto', 'Windows', 'Redes básicas', 'Gestión de tickets', 'Atención a usuarios'],
         auditLabel: 'Comuna y equipo propio',
         adjustmentRequest: 'Postulo desde teléfono móvil; requiero formulario liviano y que la empresa provea el computador de trabajo en caso de ser seleccionado.',
         atsReason: 'Descartado automáticamente por filtro geográfico (comuna) y falta de equipamiento propio.',
@@ -63,6 +92,41 @@ const processes = [
         status: 'Descarte ATS a revisar',
         location: 'Ubicación no informada',
         summary: 'Cuenta con ocho años de experiencia en soporte. Prefiere recibir instrucciones y realizar entrevistas por escrito, en lugar de atender llamadas inesperadas.',
+        cvSummary: 'Especialista en soporte técnico con ocho años de experiencia en mesas de ayuda, resolución de incidentes y acompañamiento a usuarios en entornos de trabajo digitales.',
+        educationHistory: [
+          {
+            title: 'Técnico de Nivel Superior en Redes y Soporte Computacional',
+            institution: 'Instituto Profesional Santo Tomás',
+            period: '2015–2017',
+            detail: 'Estudios en redes, sistemas operativos y atención de incidentes.',
+          },
+          {
+            title: 'Fundamentos de ITIL para soporte',
+            institution: 'Formación continua',
+            period: '2020',
+            detail: 'Curso de gestión de solicitudes e incidentes de servicio.',
+          },
+        ],
+        professionalHistory: [
+          {
+            title: 'Analista de Soporte Técnico Nivel 2',
+            company: 'Servicios Digitales Andinos',
+            period: '2022–2026',
+            details: [
+              'Resolvió incidentes escalados de aplicaciones y acceso, y coordinó seguimiento con equipos técnicos.',
+              'Preparó guías de solución y acompañó a usuarios durante cambios de herramientas.',
+            ],
+          },
+          {
+            title: 'Agente de Mesa de Ayuda',
+            company: 'Red de Atención Sur',
+            period: '2018–2022',
+            details: [
+              'Atendió solicitudes de primer nivel, registró tickets y explicó soluciones de forma clara.',
+            ],
+          },
+        ],
+        technicalSkills: ['Soporte nivel 1 y 2', 'Gestión de incidentes', 'Sistemas operativos', 'Documentación', 'Atención a usuarios'],
         auditLabel: 'Preferencia de contacto',
         adjustmentRequest: 'Prefiero instrucciones y entrevistas por escrito (chat o correo electrónico) en lugar de llamadas telefónicas inesperadas.',
         atsReason: 'No responde contacto telefónico de pre-filtro.',
@@ -113,6 +177,41 @@ const processes = [
         status: 'Descarte ATS a revisar',
         location: 'Ubicación no informada',
         summary: 'Cuenta con quince años de experiencia en bodega. Solicita instrucciones en español claro, sin anglicismos y organizadas paso a paso.',
+        cvSummary: 'Operario de bodega con quince años de experiencia en recepción, almacenamiento y control de inventario. Experto en mantener registros claros y apoyar el flujo diario de productos.',
+        educationHistory: [
+          {
+            title: 'Enseñanza media completa',
+            institution: 'Liceo Industrial de Talcahuano',
+            period: '1984–1988',
+            detail: 'Formación general y técnico-práctica.',
+          },
+          {
+            title: 'Operaciones de bodega y control de inventario',
+            institution: 'Capacitación laboral',
+            period: '2012',
+            detail: 'Curso de recepción, almacenamiento seguro y registro de existencias.',
+          },
+        ],
+        professionalHistory: [
+          {
+            title: 'Encargado de Control de Inventario',
+            company: 'Centro de Abastecimiento del Biobío',
+            period: '2017–2026',
+            details: [
+              'Registró entradas y salidas, revisó diferencias de stock y participó en inventarios periódicos.',
+              'Coordinó preparación de pedidos y orden de productos con el equipo de bodega.',
+            ],
+          },
+          {
+            title: 'Operario de Bodega',
+            company: 'Distribuidora Costa Sur',
+            period: '2011–2017',
+            details: [
+              'Realizó recepción, clasificación, almacenamiento y despacho de mercadería.',
+            ],
+          },
+        ],
+        technicalSkills: ['Control de inventario', 'Recepción y despacho', 'Preparación de pedidos', 'Registro de stock', 'Seguridad en bodega'],
         auditLabel: 'Lenguaje e instrucciones',
         adjustmentRequest: 'Requiero instrucciones en español claro sin anglicismos y paso a paso.',
         atsReason: 'Perfil no alineado con competencias digitales ni perfil etario del cargo.',
@@ -135,6 +234,35 @@ const processes = [
         status: 'Descarte ATS a revisar',
         location: 'Ubicación no informada',
         summary: 'Técnica en logística. Solicita tiempo adicional en pruebas cronometradas y que las instrucciones se presenten en pasos cortos.',
+        cvSummary: 'Técnica en logística con formación reciente y experiencia práctica en control de existencias, preparación de pedidos y uso de planillas para seguimiento de inventario.',
+        educationHistory: [
+          {
+            title: 'Técnico de Nivel Superior en Logística',
+            institution: 'INACAP',
+            period: '2021–2023',
+            detail: 'Formación en almacenamiento, inventarios, abastecimiento y distribución.',
+          },
+        ],
+        professionalHistory: [
+          {
+            title: 'Asistente de Control de Inventario',
+            company: 'Logística Puerto Norte',
+            period: '2024–2026',
+            details: [
+              'Actualizó registros de stock y apoyó conteos cíclicos para detectar diferencias.',
+              'Preparó pedidos y verificó productos contra órdenes de despacho.',
+            ],
+          },
+          {
+            title: 'Práctica Profesional en Operaciones',
+            company: 'Centro de Distribución Regional',
+            period: '2023',
+            details: [
+              'Apoyó tareas de recepción, etiquetado y ubicación de productos en bodega.',
+            ],
+          },
+        ],
+        technicalSkills: ['Control de inventario', 'Planillas de cálculo', 'Preparación de pedidos', 'Recepción de mercadería', 'Registro de datos'],
         auditLabel: 'Tiempo de evaluación',
         adjustmentRequest: 'Necesito 50 % de tiempo adicional en pruebas de lectura cronometradas e instrucciones divididas en pasos cortos.',
         atsReason: 'Puntaje insuficiente por respuestas incompletas dentro del límite de 10 minutos.',
