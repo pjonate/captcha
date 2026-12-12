@@ -1,4 +1,4 @@
-function ProcessSelector({ processes, activeProcess, onSelectProcess }) {
+function ProcessSelector({ processes, activeProcess, onSelectProcess, disabled = false }) {
   return (
     <div className="process-selector" role="tablist" aria-label="Seleccionar proceso de contratación">
       {processes.map((process) => (
@@ -8,6 +8,7 @@ function ProcessSelector({ processes, activeProcess, onSelectProcess }) {
           role="tab"
           aria-selected={activeProcess?.id === process.id}
           aria-controls="active-process"
+          disabled={disabled}
           onClick={() => onSelectProcess(process.id)}
           key={process.id}
         >

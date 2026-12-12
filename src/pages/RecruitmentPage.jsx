@@ -3,11 +3,13 @@ import CandidateDetail from '../components/candidates/CandidateDetail'
 import CandidateResume from '../components/candidates/CandidateResume'
 import CandidateTable from '../components/candidates/CandidateTable'
 import Icon from '../components/common/Icon'
+import AuditReport from '../components/recruitment/AuditReport'
 import OfferAudit from '../components/recruitment/OfferAudit'
 import ProcessOverview from '../components/recruitment/ProcessOverview'
 import ProcessSelector from '../components/recruitment/ProcessSelector'
 import Sidebar from '../components/layout/Sidebar'
 import Topbar from '../components/layout/Topbar'
+import useAudit from '../hooks/useAudit'
 import useRecruitmentProcesses from '../hooks/useRecruitmentProcesses'
 
 function RecruitmentPage() {
@@ -21,13 +23,24 @@ function RecruitmentPage() {
     setQuery,
     selectProcess,
   } = useRecruitmentProcesses()
+  const { isAuditing, error: auditError, runAudit, clearError } = useAudit()
   const [selectedCandidate, setSelectedCandidate] = useState(null)
   const [resumeCandidate, setResumeCandidate] = useState(null)
   const [isProcessOpen, setIsProcessOpen] = useState(false)
+  const [auditReport, setAuditReport] = useState(null)
 
   function handleSelectProcess(processId) {
     selectProcess(processId)
     setSelectedCandidate(null)
+    setAuditReport(null)
+    clearError()
+  }
+
+  async function handleRunAudit() {
+    const processToAudit = activeProcess
+    setAuditReport(null)
+    const result = await runAudit(processToAudit)
+    if (result) setAuditReport({ process: processToAudit, result })
   }
 
   return (
@@ -63,6 +76,7 @@ function RecruitmentPage() {
                 processes={processes}
                 activeProcess={activeProcess}
                 onSelectProcess={handleSelectProcess}
+                disabled={isAuditing}
               />
 
               <section className="active-process" id="active-process" aria-live="polite">
@@ -71,8 +85,21 @@ function RecruitmentPage() {
                     <span className="section-eyebrow">ESCENARIO {activeProcess.number} · {activeProcess.department.toUpperCase()}</span>
                     <h2>{activeProcess.title}</h2>
                   </div>
-                  <span className="review-state"><span className="review-state-dot" /> Revisión humana requerida</span>
+                  <div className="active-process-actions">
+                    <span className="review-state"><span className="review-state-dot" /> Revisión humana requerida</span>
+                    <button
+                      className="button button-primary audit-trigger"
+                      type="button"
+                      onClick={handleRunAudit}
+                      disabled={isAuditing}
+                      aria-busy={isAuditing}
+                    >
+                      <Icon name="sparkle" size={16} />
+                      {isAuditing ? 'Analizando oferta...' : 'Realizar auditoría'}
+                    </button>
+                  </div>
                 </div>
+                {auditError && <div className="audit-request-error" role="alert">{auditError}</div>}
 
                 <section className="stats-grid audit-stats" aria-label="Resumen de auditoría">
                   <article className="stat-card">
@@ -161,6 +188,13 @@ function RecruitmentPage() {
       />
       {isProcessOpen && activeProcess && (
         <ProcessOverview process={activeProcess} onClose={() => setIsProcessOpen(false)} />
+      )}
+      {auditReport && (
+        <AuditReport
+          process={auditReport.process}
+          result={auditReport.result}
+          onClose={() => setAuditReport(null)}
+        />
       )}
     </div>
   )
