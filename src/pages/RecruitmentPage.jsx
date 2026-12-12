@@ -7,7 +7,7 @@ import Sidebar from '../components/layout/Sidebar'
 import Topbar from '../components/layout/Topbar'
 import useCandidates from '../hooks/useCandidates'
 
-const filters = ['Todos', 'Nuevo', 'En revisión', 'Entrevista', 'Finalista']
+const filters = ['Todos', 'Entrevista realizada']
 
 function RecruitmentPage() {
   const {
@@ -49,27 +49,27 @@ function RecruitmentPage() {
 
           <section className="stats-grid" aria-label="Resumen de candidatos">
             <article className="stat-card">
-              <div className="stat-card-top"><span>Total de candidatos</span><span className="stat-icon stat-icon-lilac"><Icon name="users" size={18} /></span></div>
-              <div className="stat-value">{isLoading ? '—' : '128'}<span className="stat-change">+12%</span></div>
-              <div className="stat-caption">vs. mes anterior</div>
+              <div className="stat-card-top"><span>Candidatos en proceso</span><span className="stat-icon stat-icon-lilac"><Icon name="users" size={18} /></span></div>
+              <div className="stat-value">{isLoading ? '—' : candidates.length}</div>
+              <div className="stat-caption">postulantes activos</div>
               <span className="stat-decoration decoration-lilac" />
             </article>
             <article className="stat-card">
-              <div className="stat-card-top"><span>En revisión</span><span className="stat-icon stat-icon-blue"><Icon name="file" size={18} /></span></div>
-              <div className="stat-value">{isLoading ? '—' : '24'}<span className="stat-change">+4</span></div>
-              <div className="stat-caption">requieren seguimiento</div>
+              <div className="stat-card-top"><span>Entrevistas realizadas</span><span className="stat-icon stat-icon-blue"><Icon name="check" size={18} /></span></div>
+              <div className="stat-value">{isLoading ? '—' : countForStatus('Entrevista realizada')}<span className="stat-change">de 3</span></div>
+              <div className="stat-caption">todas completadas</div>
               <span className="stat-decoration decoration-blue" />
             </article>
             <article className="stat-card">
-              <div className="stat-card-top"><span>Entrevistas</span><span className="stat-icon stat-icon-peach"><Icon name="clock" size={18} /></span></div>
-              <div className="stat-value">{isLoading ? '—' : '8'}<span className="stat-change">esta semana</span></div>
-              <div className="stat-caption">conversaciones agendadas</div>
+              <div className="stat-card-top"><span>Pendientes de entrevista</span><span className="stat-icon stat-icon-peach"><Icon name="clock" size={18} /></span></div>
+              <div className="stat-value">{isLoading ? '—' : candidates.length - countForStatus('Entrevista realizada')}</div>
+              <div className="stat-caption">no quedan entrevistas por hacer</div>
               <span className="stat-decoration decoration-peach" />
             </article>
             <article className="stat-card">
-              <div className="stat-card-top"><span>Vacantes abiertas</span><span className="stat-icon stat-icon-green"><Icon name="briefcase" size={18} /></span></div>
-              <div className="stat-value">6<span className="stat-change">2 prioritarias</span></div>
-              <div className="stat-caption">en 4 equipos</div>
+              <div className="stat-card-top"><span>Decisiones pendientes</span><span className="stat-icon stat-icon-green"><Icon name="briefcase" size={18} /></span></div>
+              <div className="stat-value">{isLoading ? '—' : countForStatus('Entrevista realizada')}</div>
+              <div className="stat-caption">siguiente paso del proceso</div>
               <span className="stat-decoration decoration-green" />
             </article>
           </section>

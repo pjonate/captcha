@@ -22,7 +22,7 @@ function Sidebar({ onOpenProcess }) {
         <a className="nav-link active" href="#curriculums" aria-current="page">
           <Icon name="users" size={19} />
           <span>Currículums</span>
-          <span className="nav-count">24</span>
+          <span className="nav-count">3</span>
         </a>
         <button className="nav-link nav-button" type="button" onClick={onOpenProcess}>
           <Icon name="briefcase" size={19} />

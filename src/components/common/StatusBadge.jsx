@@ -1,8 +1,7 @@
 const statusClassNames = {
   'Nuevo': 'status-new',
   'En revisión': 'status-review',
-  'Entrevista': 'status-interview',
-  'Finalista': 'status-finalist',
+  'Entrevista realizada': 'status-complete',
 }
 
 function StatusBadge({ status }) {

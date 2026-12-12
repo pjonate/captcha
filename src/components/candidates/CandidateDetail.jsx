@@ -41,6 +41,19 @@ function CandidateDetail({ candidate, onClose }) {
           </div>
         </div>
 
+        <div className="detail-section interview-section">
+          <div className="interview-section-heading">
+            <h3>Entrevista realizada</h3>
+            <span className="interview-complete"><Icon name="check" size={13} /> Completada</span>
+          </div>
+          <div className="interview-details">
+            <span><strong>Fecha</strong>{candidate.interview.date}</span>
+            <span><strong>Entrevistó</strong>{candidate.interview.interviewer}</span>
+            <span><strong>Evaluación</strong>{candidate.interview.evaluation}</span>
+          </div>
+          <p className="interview-notes">{candidate.interview.notes}</p>
+        </div>
+
         <div className="detail-section detail-education">
           <h3>Formación</h3>
           <strong>{candidate.education}</strong>
