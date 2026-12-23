@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  BUYER
+  ADMIN
+}
+
+enum Room {
+  LIVING
+  DINING
+  BEDROOM
+  OFFICE
+  ENTRY
+  TERRACE
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PAYMENT_REJECTED
+  CANCELLED
+  EXPIRED
+  FULFILLING
+  SHIPPED
+}
+
+enum ReservationStatus {
+  ACTIVE
+  CONFIRMED
+  RELEASED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  REJECTED
+  CANCELLED
+  LATE
+}
+
+enum PaymentOutcome {
+  SUCCESS
+  REJECTED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(BUYER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+
+  @@index([role])
+}
+
+model Product {
+  id              String           @id @default(cuid())
+  slug            String           @unique
+  name            String
+  description     String
+  room            Room
+  measurements    String
+  lightTemperature String
+  collectionLabel String
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  variants        ProductVariant[]
+
+  @@index([room])
+}
+
+model ProductVariant {
+  id             String              @id @default(cuid())
+  productId      String
+  sku            String              @unique
+  finish         String
+  finishLabel    String
+  colorHex       String
+  priceCents     Int
+  stock          Int
+  illustrationSvg String             @db.Text
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  product        Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderLines     OrderLine[]
+  reservations   StockReservation[]
+
+  @@unique([productId, finish])
+  @@index([priceCents])
+  @@index([stock])
+}
+
+model Order {
+  id             String              @id @default(cuid())
+  userId         String
+  status         OrderStatus         @default(PENDING_PAYMENT)
+  totalCents     Int
+  currency       String              @default("EUR")
+  idempotencyKey String              @unique
+  expiresAt      DateTime
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  user           User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+  lines          OrderLine[]
+  reservations   StockReservation[]
+  payments       Payment[]
+  paymentEvents  PaymentEvent[]
+
+  @@index([userId, createdAt])
+  @@index([status, expiresAt])
+}
+
+model OrderLine {
+  id             String         @id @default(cuid())
+  orderId        String
+  variantId      String
+  productName    String
+  productSlug    String
+  sku            String
+  finishLabel    String
+  unitPriceCents Int
+  quantity       Int
+  lineTotalCents Int
+  createdAt      DateTime       @default(now())
+  order           Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant         ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([variantId])
+}
+
+model StockReservation {
+  id          String            @id @default(cuid())
+  orderId     String
+  variantId   String
+  quantity    Int
+  status      ReservationStatus @default(ACTIVE)
+  expiresAt   DateTime
+  releasedAt  DateTime?
+  confirmedAt DateTime?
+  createdAt   DateTime          @default(now())
+  order       Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant     ProductVariant    @relation(fields: [variantId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, variantId])
+  @@index([status, expiresAt])
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String
+  provider          String
+  status            PaymentStatus @default(PENDING)
+  providerReference String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([orderId, provider])
+  @@index([status])
+}
+
+model PaymentEvent {
+  id              String         @id @default(cuid())
+  provider        String
+  externalEventId String
+  orderId         String
+  outcome         PaymentOutcome
+  payload         Json
+  receivedAt      DateTime       @default(now())
+  order           Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, externalEventId])
+  @@index([orderId, receivedAt])
+}
